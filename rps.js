@@ -1,3 +1,6 @@
+let playerWins = 0;
+let computerWins = 0;
+
 function playGame(HumanOption, ComputerOption){
     switch(true) {
         case ComputerOption === HumanOption:
@@ -5,21 +8,27 @@ function playGame(HumanOption, ComputerOption){
             break;
         case ComputerOption === 3 && HumanOption === 2:
             alert('Nice try next time...');
+            ++computerWins;
             break;
         case ComputerOption === 3 && HumanOption === 1:
             alert('You WIN YAY!');
+            ++playerWins;
             break;
         case ComputerOption === 2 && HumanOption === 3:
             alert('You WIN YAY!');
+            ++playerWins;
             break;
         case ComputerOption === 2 && HumanOption === 1:
             alert('Nice try next time...');
+            ++computerWins;
             break;
         case ComputerOption === 1 && HumanOption === 2:
             alert('You WIN YAY!');
+            ++playerWins;
             break;
         case ComputerOption === 1 && HumanOption === 3:
             alert('Nice try next time...');
+            ++computerWins;
             break;
         };
     };
@@ -53,7 +62,20 @@ function getHumanChoice(){
     return userInput;
 };
 
-const user = getHumanChoice();
-const computer = getComputerChoice();
 
-playGame(user, computer);
+for (let rounds = 0; rounds < 5; rounds++){
+    const user = getHumanChoice();
+    const computer = getComputerChoice();
+    playGame(user, computer);
+}
+
+if (playerWins > computerWins){
+    alert('Player wins the game!');
+}
+else if (computerWins > playerWins){
+    alert('The computer wins the game.');
+}
+else{
+    alert('Its a draw to the end!');
+}
+
