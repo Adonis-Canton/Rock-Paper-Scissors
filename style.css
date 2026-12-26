@@ -1,0 +1,18 @@
+* {
+    margin: 0;
+    padding: 0;
+}
+
+.buttondiv {
+    display: flex;
+    height: 100vh;
+    justify-content: center;
+    align-items: center;
+    gap: 16px;
+}
+
+button {
+    width: 500px;
+    height: 250px;
+    font-size: 64px;
+}

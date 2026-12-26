@@ -1,7 +1,8 @@
 let playerWins = 0;
 let computerWins = 0;
 
-function playGame(HumanOption, ComputerOption){
+function playGame(HumanOption){
+    const ComputerOption = getComputerChoice();
     switch(true) {
         case ComputerOption === HumanOption:
             alert("It's a draw!");
@@ -33,7 +34,8 @@ function playGame(HumanOption, ComputerOption){
         };
     };
 
-function getComputerChoice(){
+function getComputerChoice(){let playerWins = 0;
+let computerWins = 0;
     let choiceEval = Math.random();
     let computerChoice = 0;
     switch(true){
@@ -54,21 +56,16 @@ function getComputerChoice(){
 };
 
 function getHumanChoice(){
-    let userInput = parseInt(prompt('Rock, Paper, Scissors! Pick 1, 2, or 3 respectively:'));
-    while (userInput <= 0 || userInput > 3) {
-        alert('Please type a number from 1 to 3');
-        userInput = parseInt(prompt('Rock, Paper, Scissors! Pick 1, 2, or 3 respectively:'));
-    }
-    return userInput;
+    const userInput = document.querySelectorAll("button");
+    userInput.forEach((input) => {
+        input.addEventListener('click', function(e) {
+            playGame(Number(e.currentTarget.value));
+        })   
+    });
 };
 
-
-for (let rounds = 0; rounds < 5; rounds++){
-    const user = getHumanChoice();
-    const computer = getComputerChoice();
-    playGame(user, computer);
-}
-
+getHumanChoice();
+/*
 if (playerWins > computerWins){
     alert('Player wins the game!');
 }
@@ -78,4 +75,4 @@ else if (computerWins > playerWins){
 else{
     alert('Its a draw to the end!');
 }
-
+*/
